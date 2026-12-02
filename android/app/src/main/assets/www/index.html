@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#3158e8"><meta name="description" content="MY DAILY PLANNER - atur jadwal, target, dan waktu harianmu.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="assets/logo.png">
+<title>MY DAILY PLANNER</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+  <div class="brand"><img src="assets/logo.png" alt="Logo"><div><b>MY DAILY</b><small>PLANNER</small></div></div>
+  <div class="top-actions"><button id="themeBtn" class="icon-btn" aria-label="Ganti tema">☼</button><button id="menuBtn" class="icon-btn" aria-label="Menu">☰</button></div>
+</header>
+<aside id="sidebar" class="sidebar">
+  <div class="profile"><div class="avatar">M</div><div><b>Rencana Harian</b><small>Atur hari, capai tujuan</small></div></div>
+  <nav>
+    <button class="nav active" data-page="dashboard">⌂ <span>Dashboard</span></button>
+    <button class="nav" data-page="schedule">▦ <span>Jadwal</span></button>
+    <button class="nav" data-page="calendar">▣ <span>Kalender</span></button>
+    <button class="nav" data-page="focus">◷ <span>Fokus / Pomodoro</span></button>
+    <button class="nav" data-page="progress">↗ <span>Target & Statistik</span></button>
+    <button class="nav" data-page="settings">⚙ <span>Pengaturan & Backup</span></button>
+  </nav>
+  <div class="side-note">Konsisten sedikit demi sedikit.</div>
+</aside>
+<main id="main">
+<section id="dashboard" class="page active">
+  <div class="hero"><div><p class="eyebrow">RINGKASAN HARI INI</p><h1 id="greeting">Selamat datang!</h1><p id="todayLabel">Rencanakan harimu dengan lebih terarah.</p></div><div class="hero-mark">✦</div></div>
+  <div class="stats">
+    <article class="stat"><span>Agenda hari ini</span><strong id="todayCount">0</strong><small>kegiatan terjadwal</small></article>
+    <article class="stat"><span>Target CPNS</span><strong id="studyDays">0</strong><small>hari belajar minggu ini</small></article>
+    <article class="stat"><span>Olahraga</span><strong id="workoutDays">0</strong><small>hari aktif minggu ini</small></article>
+  </div>
+  <div class="section-head"><div><p class="eyebrow">AGENDA</p><h2>Jadwal hari ini</h2></div><button class="primary" id="quickAdd">＋ Tambah</button></div>
+  <div id="todayList" class="agenda-list"></div>
+  <div class="section-head"><div><p class="eyebrow">LANGKAH KECIL</p><h2>Rutinitas mingguan</h2></div></div>
+  <div class="routine-grid"><div class="routine"><b>📚 Persiapan CPNS</b><span>Belajar sesuai target harian</span></div><div class="routine"><b>🏃 Olahraga</b><span>Senin, Selasa, Kamis, Sabtu</span></div><div class="routine"><b>🌿 Pemulihan</b><span>Rabu, Jumat, Minggu</span></div><div class="routine"><b>🎮 Game</b><span>Waktu hiburan malam</span></div></div>
+</section>
+<section id="schedule" class="page">
+ <div class="page-heading"><p class="eyebrow">KELOLA KEGIATAN</p><h1>Jadwal Saya</h1><p>Tambah, ubah, atau hapus kegiatan kapan saja.</p></div>
+ <div class="toolbar"><input id="searchInput" placeholder="Cari kegiatan..." aria-label="Cari kegiatan"><input type="date" id="filterDate" aria-label="Filter tanggal"><button class="primary" id="addBtn">＋ Jadwal Baru</button></div>
+ <div id="scheduleList" class="agenda-list"></div>
+</section>
+<section id="calendar" class="page">
+ <div class="page-heading"><p class="eyebrow">LIHAT RENCANA</p><h1>Kalender</h1><p>Pilih tanggal untuk melihat agenda.</p></div>
+ <div class="calendar-card"><div class="calendar-head"><button id="prevMonth" class="icon-btn">‹</button><h2 id="monthTitle"></h2><button id="nextMonth" class="icon-btn">›</button></div><div class="calendar-grid" id="calendarGrid"></div></div>
+ <div id="calendarAgenda" class="agenda-list"></div>
+</section>
+<section id="focus" class="page">
+ <div class="page-heading"><p class="eyebrow">KERJA TERARAH</p><h1>Mode Fokus</h1><p>Gunakan sesi fokus dan jeda singkat.</p></div>
+ <div class="focus-card"><div class="focus-ring"><strong id="timerDisplay">25:00</strong><span id="timerMode">WAKTU FOKUS</span></div><div class="timer-actions"><button class="primary" id="timerStart">Mulai</button><button class="secondary" id="timerReset">Atur ulang</button></div><div class="timer-modes"><button data-min="25" class="selected">Fokus 25 mnt</button><button data-min="5">Jeda 5 mnt</button><button data-min="15">Jeda 15 mnt</button></div></div>
+</section>
+<section id="progress" class="page">
+ <div class="page-heading"><p class="eyebrow">KEMAJUANMU</p><h1>Target & Statistik</h1><p>Pantau konsistensi belajar dan olahraga.</p></div>
+ <div class="stats"><article class="stat"><span>Belajar CPNS</span><strong id="progressStudy">0</strong><small>hari minggu ini</small></article><article class="stat"><span>Olahraga</span><strong id="progressWorkout">0</strong><small>hari minggu ini</small></article><article class="stat"><span>Total agenda</span><strong id="totalCount">0</strong><small>tersimpan</small></article></div>
+ <div class="panel"><h2>Target mingguan</h2><div class="progress-row"><span>Belajar CPNS</span><b id="studyTargetText">0 / 5 hari</b></div><div class="progress-track"><i id="studyBar"></i></div><div class="progress-row"><span>Olahraga</span><b id="workoutTargetText">0 / 4 hari</b></div><div class="progress-track"><i id="workoutBar"></i></div></div>
+</section>
+<section id="settings" class="page">
+ <div class="page-heading"><p class="eyebrow">PREFERENSI</p><h1>Pengaturan</h1><p>Data disimpan di perangkat ini.</p></div>
+ <div class="panel"><h2>Cadangkan data</h2><p>Unduh file JSON untuk menyimpan salinan jadwal. Impor kembali untuk memulihkan data.</p><div class="settings-actions"><button class="primary" id="exportBtn">Unduh Backup</button><label class="secondary file-label">Pulihkan Backup<input type="file" id="importFile" accept="application/json"></label></div></div>
+ <div class="panel"><h2>Tampilan</h2><p>Gunakan tombol tema di bagian atas untuk beralih mode terang dan gelap.</p><p class="muted">Versi aplikasi 3.0 · Penyimpanan lokal</p></div>
+</section>
+</main>
+</div>
+<dialog id="activityDialog"><form id="activityForm" method="dialog"><div class="dialog-head"><div><p class="eyebrow">DETAIL KEGIATAN</p><h2 id="dialogTitle">Tambah Jadwal</h2></div><button type="button" class="icon-btn" id="closeDialog">×</button></div><input type="hidden" id="activityId"><label>Nama kegiatan<input id="activityName" required maxlength="80" placeholder="Contoh: Belajar TWK"></label><div class="form-row"><label>Tanggal<input id="activityDate" type="date" required></label><label>Waktu<input id="activityTime" type="time" value="19:00" required></label></div><label>Kategori<select id="activityCategory"><option>Kuliah</option><option>CPNS</option><option>Olahraga</option><option>Game</option><option>Pribadi</option></select></label><label>Catatan (opsional)<textarea id="activityNote" rows="2" placeholder="Tambahkan keterangan..."></textarea></label><div class="dialog-actions"><button type="button" class="secondary" id="cancelDialog">Batal</button><button type="submit" class="primary">Simpan Jadwal</button></div></form></dialog>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
